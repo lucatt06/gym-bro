@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Paleta Gym Bro: crema (base), verde oliva (principal), terracota (acción), caoba (texto) */
+:root {
+  --crema: #f3ede0;
+  --crema-2: #ebe3d2;
+  --salvia: #dcddc6;
+  --oliva: #5f6638;
+  --oliva-oscuro: #464b28;
+  --terracota: #c0603c;
+  --caoba: #5a2418;
+  --tinta: #2b1d17;
+
+  --background: var(--crema);
+  --surface: #faf6ee;
+  --foreground: var(--tinta);
+  --muted: #7a6a5d;
+  --line: #d9cfbc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #21140f;
+    --surface: #2d1d16;
+    --foreground: #f3ede0;
+    --muted: #b8a893;
+    --line: #4a3328;
+    --salvia: #3a3a26;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-oliva: var(--oliva);
+  --color-oliva-oscuro: var(--oliva-oscuro);
+  --color-terracota: var(--terracota);
+  --color-caoba: var(--caoba);
+  --color-salvia: var(--salvia);
+  --color-crema: var(--crema);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-fraunces);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.num {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-variant-numeric: tabular-nums;
+}
