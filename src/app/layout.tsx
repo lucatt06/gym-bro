@@ -26,6 +26,14 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es">
+      <head>
+        {/* Zona horaria del dispositivo, para saber qué día es "hoy" */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{document.cookie="tz="+Intl.DateTimeFormat().resolvedOptions().timeZone+";path=/;max-age=31536000;samesite=lax"}catch(e){}`,
+          }}
+        />
+      </head>
       <body className={`${fraunces.variable} ${manrope.variable} antialiased`}>{children}</body>
     </html>
   );

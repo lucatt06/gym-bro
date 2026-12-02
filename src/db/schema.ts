@@ -46,7 +46,16 @@ export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
   email: text("email").notNull().unique(),
   name: text("name"),
+  passwordHash: text("password_hash").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const sessions = pgTable("sessions", {
+  id: text("id").primaryKey(), // hash del token de la cookie
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
 });
 
 /** Datos que cambian poco. Peso y medidas van en body_measurements (historial). */
@@ -91,6 +100,8 @@ export const bodyMeasurements = pgTable(
 export const exercises = pgTable(
   "exercises",
   {
+    /** Identificador estable para ejercicios globales sembrados */
+    slug: text("slug").unique(),
     id: uuid("id").primaryKey().defaultRandom(),
     /** null = ejercicio global; con valor = creado por ese usuario */
     ownerId: uuid("owner_id").references(() => users.id, { onDelete: "cascade" }),
@@ -227,6 +238,7 @@ export const setLogs = pgTable(
 export const sports = pgTable("sports", {
   id: uuid("id").primaryKey().defaultRandom(),
   ownerId: uuid("owner_id").references(() => users.id, { onDelete: "cascade" }),
+  slug: text("slug").unique(),
   name: text("name").notNull(),
   /** Valor MET para estimar calorías por intensidad */
   met: jsonb("met").$type<{ baja: number; media: number; alta: number }>().notNull(),

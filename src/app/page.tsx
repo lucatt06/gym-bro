@@ -1,91 +1,72 @@
-// Pantalla "Hoy" con datos de ejemplo: muestra la dirección visual.
-// Se conectará a la base de datos en la siguiente etapa.
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getUser } from "@/lib/auth";
+import { Logo } from "@/components/logo";
 
-const week = [
-  { d: "L", n: 30, done: true },
-  { d: "M", n: 1, done: true },
-  { d: "M", n: 2, today: true },
-  { d: "J", n: 3 },
-  { d: "V", n: 4, sport: true },
-  { d: "S", n: 5 },
-  { d: "D", n: 6 },
-];
+export default async function Bienvenida() {
+  if (await getUser()) redirect("/hoy");
 
-const plan = [
-  { name: "Sentadilla búlgara", target: "4 × 12", last: "3 × 12 · 10 kg", done: 2, sets: 4 },
-  { name: "Hip thrust", target: "4 × 10", last: "4 × 10 · 60 kg", done: 0, sets: 4 },
-  { name: "Peso muerto rumano", target: "3 × 12", last: "3 × 12 · 30 kg", done: 0, sets: 3 },
-  { name: "Abducción en máquina", target: "3 × 15", last: "3 × 15 · 35 kg", done: 0, sets: 3 },
-  { name: "Plancha", target: "3 × 45 s", last: "3 × 40 s", done: 0, sets: 3 },
-];
-
-export default function Hoy() {
   return (
-    <main className="mx-auto min-h-dvh max-w-md px-5 pb-28 pt-[max(env(safe-area-inset-top),1.5rem)]">
-      <header className="flex items-baseline justify-between">
-        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-oliva">Miércoles 2 dic</p>
-        <span className="text-sm text-muted">Semana 3 de 8</span>
+    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col overflow-hidden px-6 pb-[max(env(safe-area-inset-bottom),1.5rem)] pt-[max(env(safe-area-inset-top),1.5rem)]">
+      {/* Forma decorativa: un disco de pesa recortado en la esquina */}
+      <div aria-hidden className="pointer-events-none absolute -right-28 top-24 h-72 w-72 rounded-full border-[28px] border-oliva/90">
+        <div className="absolute inset-[38%] rounded-full bg-terracota" />
+      </div>
+
+      <header className="relative flex items-center gap-2.5">
+        <Logo className="h-9 w-9" />
+        <span className="font-display text-xl font-semibold tracking-tight">Gym Bro</span>
       </header>
 
-      <h1 className="mt-2 font-display text-[2.6rem] leading-[1.05] tracking-tight">
-        Pierna <em className="font-normal text-terracota">&</em> glúteo
-      </h1>
+      <section className="relative mt-auto pt-56">
+        <p className="eyebrow">Tu cuaderno de entrenamiento</p>
+        <h1 className="mt-3 font-display text-[3.1rem] leading-[0.98] tracking-tight">
+          Cada serie
+          <br />
+          <em className="font-normal text-terracota">cuenta.</em>
+        </h1>
+        <p className="mt-5 max-w-[22rem] text-[1.05rem] leading-relaxed text-muted">
+          Sube la rutina de tu entrenadora o ármala tú. Anota tus series, repeticiones y peso, y mira cómo avanzas semana a
+          semana.
+        </p>
 
-      <ol className="mt-6 grid grid-cols-7 gap-1.5" aria-label="Esta semana">
-        {week.map((day, i) => (
-          <li
-            key={i}
-            className={`flex flex-col items-center rounded-2xl py-2 text-sm ${
-              day.today ? "bg-oliva text-crema" : "text-foreground"
-            }`}
-          >
-            <span className={day.today ? "opacity-80" : "text-muted"}>{day.d}</span>
-            <span className="num text-lg">{day.n}</span>
-            <span
-              className={`mt-1 h-1.5 w-1.5 rounded-full ${
-                day.done ? "bg-oliva" : day.sport ? "bg-terracota" : "bg-transparent"
-              } ${day.today ? "bg-crema/60" : ""}`}
-            />
-          </li>
-        ))}
-      </ol>
-
-      <section className="mt-8">
-        <div className="flex items-baseline justify-between border-b border-line pb-2">
-          <h2 className="font-display text-xl">Rutina</h2>
-          <span className="text-sm text-muted">5 ejercicios · ~55 min</span>
+        {/* Mini página de cuaderno: muestra cómo se registra */}
+        <div className="mt-8 -rotate-1 rounded-2xl border border-line bg-surface p-4 shadow-[0_18px_40px_-28px_var(--caoba)]">
+          <div className="flex items-baseline justify-between">
+            <p className="font-semibold">Hip thrust</p>
+            <p className="text-xs text-muted">La última vez: 4 × 10 · 55 kg</p>
+          </div>
+          <ul className="mt-3 space-y-1.5 text-sm">
+            {[
+              ["1", "10", "60", true],
+              ["2", "10", "60", true],
+              ["3", "9", "60", false],
+            ].map(([n, r, w, done]) => (
+              <li key={n as string} className="grid grid-cols-[2rem_1fr_1fr_1.5rem] items-center">
+                <span className="num text-muted">{n}</span>
+                <span>
+                  <span className="num text-base">{r}</span> reps
+                </span>
+                <span>
+                  <span className="num text-base">{w}</span> kg
+                </span>
+                <span
+                  className={`h-5 w-5 rounded-full border-2 ${done ? "border-oliva bg-oliva" : "border-line"}`}
+                  aria-label={done ? "hecha" : "pendiente"}
+                />
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <ul>
-          {plan.map((ex, i) => (
-            <li key={ex.name} className="flex items-center gap-4 border-b border-line py-4">
-              <span className="num w-6 text-2xl text-muted">{i + 1}</span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-semibold">{ex.name}</p>
-                <p className="text-sm text-muted">
-                  La última vez: <span className="text-foreground">{ex.last}</span>
-                </p>
-              </div>
-              <div className="text-right">
-                <p className="num text-lg leading-none">{ex.target}</p>
-                <div className="mt-2 flex justify-end gap-1" aria-label={`${ex.done} de ${ex.sets} series`}>
-                  {Array.from({ length: ex.sets }).map((_, s) => (
-                    <span
-                      key={s}
-                      className={`h-2 w-4 rounded-full ${s < ex.done ? "bg-terracota" : "bg-salvia"}`}
-                    />
-                  ))}
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 bg-gradient-to-t from-background via-background to-transparent px-5 pb-[max(env(safe-area-inset-bottom),1.25rem)] pt-6">
-        <button className="mx-auto block w-full max-w-md rounded-full bg-terracota py-4 text-lg font-semibold text-crema shadow-[0_8px_24px_-12px_var(--caoba)] active:scale-[0.99]">
-          Continuar entrenamiento
-        </button>
+      <div className="relative mt-10 flex flex-col gap-3">
+        <Link href="/registro" className="btn-primary w-full text-lg">
+          Crear mi cuenta
+        </Link>
+        <Link href="/entrar" className="btn-ghost w-full">
+          Ya tengo cuenta
+        </Link>
       </div>
     </main>
   );
