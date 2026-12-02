@@ -6,10 +6,10 @@ const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Gym Bro",
+  title: "Gymbro",
   description: "Tu rutina del día, tus series y tu progreso.",
-  applicationName: "Gym Bro",
-  appleWebApp: { capable: true, title: "Gym Bro", statusBarStyle: "default" },
+  applicationName: "Gymbro",
+  appleWebApp: { capable: true, title: "Gymbro", statusBarStyle: "default" },
   icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
 };
 

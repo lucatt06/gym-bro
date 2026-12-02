@@ -1,4 +1,4 @@
-# Gym Bro
+# Gymbro
 
 App web instalable (PWA) para ver tu rutina del día, registrar series, repeticiones y peso, llevar tu perfil y progreso, y registrar deportes.
 

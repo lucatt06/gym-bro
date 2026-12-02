@@ -15,7 +15,7 @@ export default async function Bienvenida() {
 
       <header className="relative flex items-center gap-2.5">
         <Logo className="h-9 w-9" />
-        <span className="font-display text-xl font-semibold tracking-tight">Gym Bro</span>
+        <span className="font-display text-xl font-semibold tracking-tight">Gymbro</span>
       </header>
 
       <section className="relative mt-auto pt-56">

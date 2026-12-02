@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Gym Bro",
-    short_name: "Gym Bro",
+    name: "Gymbro",
+    short_name: "Gymbro",
     description: "Tu rutina del día, tus series y tu progreso.",
     lang: "es",
     start_url: "/",
