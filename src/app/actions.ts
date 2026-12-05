@@ -184,6 +184,7 @@ export async function createExercise(input: {
 
 export type ProgramInput = {
   id?: string;
+  source?: "manual" | "pdf" | "generado";
   name: string;
   startDate: string;
   weeks: number | null;
@@ -233,7 +234,8 @@ export async function saveProgram(input: ProgramInput) {
     } else {
       // La nueva rutina pasa a ser la activa
       await tx.update(programs).set({ active: false }).where(eq(programs.userId, user.id));
-      const [p] = await tx.insert(programs).values({ userId: user.id, source: "manual", ...values }).returning();
+      const source = input.source === "pdf" || input.source === "generado" ? input.source : "manual";
+      const [p] = await tx.insert(programs).values({ userId: user.id, source, ...values }).returning();
       programId = p.id;
     }
 

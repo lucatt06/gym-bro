@@ -28,6 +28,7 @@ export type BuilderInitial = {
   coachName: string;
   notes: string;
   days: DayState[];
+  source?: "manual" | "pdf" | "generado";
 };
 
 const WEEKDAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
@@ -37,7 +38,21 @@ const n = (v: string) => {
   return v.trim() && Number.isFinite(x) ? x : null;
 };
 
-export function ProgramBuilder({ initial, library: initialLibrary, unit }: { initial: BuilderInitial; library: PickerExercise[]; unit: string }) {
+export function ProgramBuilder({
+  initial,
+  library: initialLibrary,
+  unit,
+  warnings = [],
+  title,
+  onBack,
+}: {
+  initial: BuilderInitial;
+  library: PickerExercise[];
+  unit: string;
+  warnings?: string[];
+  title?: string;
+  onBack?: () => void;
+}) {
   const router = useRouter();
   const [form, setForm] = useState(initial);
   const [library, setLibrary] = useState(initialLibrary);
@@ -91,6 +106,7 @@ export function ProgramBuilder({ initial, library: initialLibrary, unit }: { ini
     setError("");
     const input: ProgramInput = {
       id: form.id,
+      source: form.source ?? "manual",
       name: form.name,
       startDate: form.startDate,
       weeks: n(form.weeks),
@@ -126,8 +142,15 @@ export function ProgramBuilder({ initial, library: initialLibrary, unit }: { ini
 
   return (
     <main className="pb-32">
-      <button onClick={() => router.back()} className="text-sm text-muted">← Volver</button>
-      <h1 className="mt-4 font-display text-4xl tracking-tight">{form.id ? "Editar rutina" : "Nueva rutina"}</h1>
+      <button onClick={() => (onBack ? onBack() : router.back())} className="text-sm text-muted">← Volver</button>
+      <h1 className="mt-4 font-display text-4xl tracking-tight">{title ?? (form.id ? "Editar rutina" : "Nueva rutina")}</h1>
+      {warnings.length > 0 && (
+        <ul className="mt-4 flex flex-col gap-1.5 rounded-2xl bg-salvia/60 p-4 text-sm">
+          {warnings.map((w, i) => (
+            <li key={i} className="flex gap-2"><span aria-hidden className="text-oliva">•</span>{w}</li>
+          ))}
+        </ul>
+      )}
 
       <section className="mt-6 flex flex-col gap-4">
         <div>
@@ -168,7 +191,23 @@ export function ProgramBuilder({ initial, library: initialLibrary, unit }: { ini
       {days.map((day) => (
         <section key={day.weekday} className="mt-8">
           <div className="flex items-baseline gap-3 border-b border-line pb-2">
-            <h3 className="font-display text-2xl">{WEEKDAYS[day.weekday - 1]}</h3>
+            <select
+              aria-label="Día de la semana"
+              className="-ml-1 appearance-none rounded-lg bg-transparent px-1 font-display text-2xl outline-none focus:ring-2 focus:ring-oliva/30"
+              value={day.weekday}
+              onChange={(e) => {
+                const to = Number(e.target.value);
+                // Mover el día; si el destino ya tiene entrenamiento, se intercambian
+                setForm((f) => ({
+                  ...f,
+                  days: f.days.map((d) => (d.weekday === day.weekday ? { ...d, weekday: to } : d.weekday === to ? { ...d, weekday: day.weekday } : d)),
+                }));
+              }}
+            >
+              {WEEKDAYS.map((w, i) => (
+                <option key={w} value={i + 1}>{w}</option>
+              ))}
+            </select>
             <input
               className="min-w-0 flex-1 bg-transparent text-right text-sm text-muted outline-none placeholder:text-muted/60"
               placeholder="Nombre del día (ej. Pierna)"

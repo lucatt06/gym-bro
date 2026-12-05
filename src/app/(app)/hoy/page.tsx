@@ -84,17 +84,17 @@ export default async function Hoy({ searchParams }: { searchParams: Promise<{ fe
               <span aria-hidden className="text-oliva">→</span>
             </Link>
             {[
-              ["2", "Subir la rutina de mi entrenadora", "PDF o foto"],
-              ["3", "Generarla automáticamente", "Según tus objetivos"],
-            ].map(([n, t, s]) => (
-              <div key={n} className="card flex items-center gap-4 opacity-60">
-                <span className="num grid h-11 w-11 place-items-center rounded-full bg-salvia text-xl">{n}</span>
+              ["2", "Subir la rutina de mi entrenador(a)", "PDF o foto", "/rutinas/importar", "bg-terracota text-crema", "text-terracota"],
+              ["3", "Generarla automáticamente", "Según tus objetivos", "/rutinas/generar", "bg-caoba text-crema", "text-caoba"],
+            ].map(([n, t, s, href, badge, arrow]) => (
+              <Link key={n} href={href} className="card flex items-center gap-4">
+                <span className={`num grid h-11 w-11 place-items-center rounded-full text-xl ${badge}`}>{n}</span>
                 <span className="flex-1">
                   <span className="block font-semibold">{t}</span>
                   <span className="text-sm text-muted">{s}</span>
                 </span>
-                <span className="rounded-full bg-salvia px-2.5 py-1 text-[0.7rem] font-semibold">Pronto</span>
-              </div>
+                <span aria-hidden className={arrow}>→</span>
+              </Link>
             ))}
           </div>
         </section>

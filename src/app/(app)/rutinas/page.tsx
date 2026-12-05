@@ -47,8 +47,8 @@ export default async function Rutinas() {
       <h2 className="mt-10 font-display text-2xl">Crear una rutina</h2>
       <div className="mt-3 flex flex-col gap-3">
         <Link href="/rutinas/nueva" className="btn-primary w-full">Armarla yo</Link>
-        <div className="btn-ghost w-full justify-between opacity-60">Subir PDF o foto de mi entrenadora <span className="text-xs">Pronto</span></div>
-        <div className="btn-ghost w-full justify-between opacity-60">Generarla según mis objetivos <span className="text-xs">Pronto</span></div>
+        <Link href="/rutinas/importar" className="btn-ghost w-full">Subir PDF o foto de mi entrenador(a)</Link>
+        <Link href="/rutinas/generar" className="btn-ghost w-full">Generarla según mis objetivos</Link>
       </div>
     </main>
   );
